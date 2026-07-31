@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>to my love · confession</title>
+  <!-- Google Fonts: clean & warm -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fbf3e8;  /* warm cream */
+      font-family: 'Quicksand', sans-serif;
+      color: #3d2c1e;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .site-wrapper {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      background: #fffcf7;
+      border-radius: 48px 48px 40px 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(120, 70, 40, 0.06);
+      padding: 2.2rem 2rem 2.8rem;
+      transition: all 0.2s ease;
+      border: 1px solid #f0e2d4;
+    }
+
+    /* ----- cat decoration (inline svg) ----- */
+    .cat-mascot {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.2rem;
+      margin-bottom: 1.2rem;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    .cat-mascot svg {
+      width: 72px;
+      height: 72px;
+      filter: drop-shadow(0 4px 6px rgba(180, 120, 80, 0.1));
+    }
+
+    /* lock / password screen */
+    .lock-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem 0 0.8rem;
+    }
+
+    .lock-icon {
+      font-size: 2.8rem;
+      letter-spacing: 4px;
+      margin-bottom: 0.2rem;
+    }
+
+    .lock-screen h2 {
+      font-weight: 400;
+      font-size: 1.6rem;
+      letter-spacing: 0.3px;
+      color: #5a3f2b;
+      margin-bottom: 0.5rem;
+      font-family: 'Merriweather', serif;
+      font-weight: 300;
+    }
+
+    .lock-screen p {
+      font-size: 0.95rem;
+      color: #7f6250;
+      margin-bottom: 1.5rem;
+      background: #f7ede4;
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 400;
+    }
+
+    .password-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    #passwordInput {
+      background: #fcf6f0;
+      border: 1px solid #e4d3c4;
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      font-family: 'Quicksand', sans-serif;
+      width: 200px;
+      outline: none;
+      transition: 0.2s;
+      color: #2f1f13;
+      letter-spacing: 0.3px;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+    }
+    #passwordInput:focus {
+      border-color: #c9a78b;
+      background: #fffaf5;
+      box-shadow: 0 0 0 4px #f0e1d3;
+    }
+
+    .btn {
+      background: #e3cfbe;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #3f2c1d;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Quicksand', sans-serif;
+      letter-spacing: 0.3px;
+      background: #dcc4b1;
+      box-shadow: 0 2px 6px rgba(150, 100, 70, 0.08);
+    }
+    .btn:hover {
+      background: #d0b6a0;
+      transform: scale(0.97);
+      box-shadow: 0 4px 10px rgba(120, 70, 40, 0.1);
+    }
+    .btn-primary {
+      background: #c7a68b;
+      color: #281b12;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: #b89276;
+    }
+
+    .error-msg {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: #b16a4a;
+      min-height: 1.8rem;
+      font-weight: 400;
+    }
+
+    /* ----- main content (hidden until unlock) ----- */
+    .main-content {
+      display: none;
+      flex-direction: column;
+      animation: fadeUp 0.6s ease;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+    .letter-header h1 {
+      font-family: 'Merriweather', serif;
+      font-weight: 300;
+      font-size: 2.4rem;
+      color: #422f20;
+      letter-spacing: 2px;
+      border-bottom: 1px solid #eddccc;
+      padding-bottom: 0.4rem;
+      display: inline-block;
+    }
+
+    .letter-body {
+      background: #fdf9f5;
+      padding: 2.2rem 2rem;
+      border-radius: 32px;
+      margin: 0.2rem 0 1.4rem;
+      box-shadow: inset 0 1px 8px rgba(180, 140, 110, 0.04), 0 6px 12px rgba(160, 120, 80, 0.04);
+      border: 1px solid #efe2d6;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .letter-body p {
+      margin-bottom: 1rem;
+      font-weight: 400;
+      color: #3b2c1f;
+    }
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .signature {
+      font-family: 'Merriweather', serif;
+      font-style: italic;
+      font-weight: 300;
+      text-align: right;
+      margin-top: 1.2rem;
+      color: #6f4f38;
+      font-size: 1.1rem;
+    }
+
+    /* reveal button (click to reveal) */
+    .reveal-container {
+      display: flex;
+      justify-content: center;
+      margin: 0.6rem 0 1.2rem;
+    }
+    #revealBtn {
+      background: #eddccc;
+      padding: 0.7rem 2.8rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(140, 100, 70, 0.06);
+      transition: all 0.15s;
+      border: 1px solid #e2cebc;
+      color: #362419;
+    }
+    #revealBtn:hover {
+      background: #e2cdb8;
+      transform: scale(0.96);
+      box-shadow: 0 8px 16px rgba(120, 80, 50, 0.08);
+    }
+    .letter-body.revealed {
+      background: #fcf6ef;
+      transition: background 0.2s;
+    }
+
+    /* response button (interactive) */
+    .response-area {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .response-btn {
+      background: #f2e3d7;
+      border: 1px solid #dcc8b8;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #3d2a1b;
+      transition: 0.2s;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(140, 100, 70, 0.04);
+      font-family: 'Quicksand', sans-serif;
+    }
+    .response-btn:hover {
+      background: #dfcbbc;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 14px rgba(130, 90, 60, 0.08);
+    }
+    .response-btn:active {
+      transform: scale(0.96);
+    }
+
+    #responseFeedback {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #5f4230;
+      background: #f7ede4;
+      padding: 0.6rem 1.8rem;
+      border-radius: 60px;
+      display: inline-block;
+      width: auto;
+      min-width: 120px;
+      transition: 0.2s;
+      font-weight: 400;
+    }
+
+    .footnote {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #b29783;
+      letter-spacing: 0.4px;
+      border-top: 1px solid #efe4da;
+      padding-top: 1.5rem;
+    }
+
+    /* responsive */
+    @media (max-width: 480px) {
+      .site-wrapper { padding: 1.5rem 1.2rem; }
+      .letter-body { padding: 1.8rem 1.2rem; }
+      .letter-header h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- 🐱 cat illustration (warm, minimal) -->
+  <div class="cat-mascot">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="55" r="34" fill="#EAD6C4" stroke="#B3927A" stroke-width="2.5"/>
+      <circle cx="38" cy="48" r="6" fill="#2D1F14" />
+      <circle cx="62" cy="48" r="6" fill="#2D1F14" />
+      <circle cx="39" cy="44" r="2" fill="#FBF3E8" />
+      <circle cx="63" cy="44" r="2" fill="#FBF3E8" />
+      <path d="M43 65 Q50 73, 57 65" stroke="#2D1F14" stroke-width="3" stroke-linecap="round" fill="none" />
+      <path d="M30 28 L22 12 L36 20 L30 28" fill="#EAD6C4" stroke="#B3927A" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M70 28 L78 12 L64 20 L70 28" fill="#EAD6C4" stroke="#B3927A" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="27" cy="20" r="3" fill="#F2D5C0" stroke="#A4836B" stroke-width="1.5"/>
+      <circle cx="73" cy="20" r="3" fill="#F2D5C0" stroke="#A4836B" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- LOCK SCREEN -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-icon">🔐</div>
+    <h2>The Answer to Your "How"</h2>
+    <p>hint? your birthday (MMDDYYYY)</p>
+    <div class="password-box">
+      <input type="password" id="passwordInput" placeholder="· · · · · · · ·" autocomplete="off">
+      <button class="btn btn-primary" id="unlockBtn">unlock</button>
+    </div>
+    <div id="errorMsg" class="error-msg"></div>
+  </div>
+
+  <!-- MAIN CONTENT (confession) -->
+  <div id="mainContent" class="main-content">
+
+    <div class="letter-header">
+      <h1>Yumi Quiazon</h1>
+    </div>
+
+    <!-- confession letter (hidden until reveal) -->
+    <div id="confessionLetter" class="letter-body" style="filter: blur(4px); opacity: 0.7; transition: all 0.4s;">
+      <p>My dearest adi</p>
+      <p>When you asked me how I knew I loved you, my mind went straight to the quiet moments, the times when I realized that loving you wasn't a decision I had to force or a responsibility I felt obligated to take on. It just happened. Kusa na lang siyang dumating at naging malinaw sa akin.</p>
+      <p>On a deeper level, loving you means wanting to protect you, care for you, and stand by your side through everything. It’s the feeling of finding peace in your presence, even when we’re physically apart. Kahit magkalayo tayo, ramdam kita. Your happiness has become deeply tied to my own, and seeing you safe and supported is something that naturally matters to me every single day.</p>
+      <p>I don't just see you in my present when I think about where I want to go and what I want to build, you are automatically a part of that picture. I want to give you the kind of love you truly deserve: continuous, steady, and genuine.</p>
+      <div class="signature">Thank you for being my safe space. I’m genuinely, deeply in love with you.</div>
+    </div>
+
+    <!-- reveal button -->
+    <div class="reveal-container">
+      <button id="revealBtn" class="btn">✨ click to reveal</button>
+    </div>
+
+    <!-- response interaction -->
+    <div class="response-area">
+      <button id="responseYes" class="response-btn">💛 yes, i feel the same</button>
+      <button id="responseNo" class="response-btn">🫶 let's talk</button>
+    </div>
+    <div id="responseFeedback" style="margin: 1rem auto 0; text-align: center;">&nbsp;</div>
+
+    <div class="footnote">made by gab </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const lockScreen = document.getElementById('lockScreen');
+    const mainContent = document.getElementById('mainContent');
+    const passwordInput = document.getElementById('passwordInput');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const revealBtn = document.getElementById('revealBtn');
+    const confessionLetter = document.getElementById('confessionLetter');
+    const responseYes = document.getElementById('responseYes');
+    const responseNo = document.getElementById('responseNo');
+    const responseFeedback = document.getElementById('responseFeedback');
+
+    const CORRECT_PASSWORD = '01182007';
+
+    // ---------- unlock ----------
+    function unlockSite() {
+      const entered = passwordInput.value.trim();
+      if (entered === CORRECT_PASSWORD) {
+        lockScreen.style.display = 'none';
+        mainContent.style.display = 'flex';
+        errorMsg.textContent = '';
+        // reset letter blur/opacity if previously revealed
+        confessionLetter.style.filter = 'blur(4px)';
+        confessionLetter.style.opacity = '0.7';
+        confessionLetter.classList.remove('revealed');
+        // small feedback reset
+        responseFeedback.textContent = '💌 she said...';
+        responseFeedback.style.background = '#f7ede4';
+        passwordInput.value = '';
+      } else {
+        errorMsg.textContent = '❄️ hmm, try again (MMDDYYYY)';
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    }
+
+    unlockBtn.addEventListener('click', unlockSite);
+    passwordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlockSite();
+    });
+
+    // ---------- reveal letter (click to reveal) ----------
+    let isRevealed = false;
+    revealBtn.addEventListener('click', function() {
+      if (!isRevealed) {
+        confessionLetter.style.filter = 'blur(0px)';
+        confessionLetter.style.opacity = '1';
+        confessionLetter.classList.add('revealed');
+        isRevealed = true;
+        revealBtn.textContent = '📖 revealed';
+        revealBtn.style.background = '#dcc4b1';
+      } else {
+        // if already revealed, do nothing or re-hide? we keep it revealed
+        // but we can add a subtle interaction: maybe just a wiggle? no.
+        // but we keep it as is.
+        revealBtn.textContent = '💕 already open';
+        setTimeout(() => {
+          revealBtn.textContent = '📖 revealed';
+        }, 800);
+      }
+    });
+
+    // ---------- response buttons (interactive) ----------
+    function setFeedback(text, bgColor = '#f7ede4') {
+      responseFeedback.textContent = text;
+      responseFeedback.style.background = bgColor;
+      responseFeedback.style.padding = '0.6rem 1.8rem';
+      responseFeedback.style.borderRadius = '60px';
+    }
+
+    responseYes.addEventListener('click', function() {
+      setFeedback('💖 you just made my whole day.', '#f0dfd2');
+      responseFeedback.style.background = '#e9d5c4';
+      // cat 🐱 extra love
+      const cat = document.querySelector('.cat-mascot svg');
+      if (cat) {
+        cat.style.transform = 'scale(1.1) rotate(-2deg)';
+        setTimeout(() => cat.style.transform = 'scale(1) rotate(0)', 400);
+      }
+      // playful extra
+      revealBtn.textContent = '💞 forever';
+      setTimeout(() => { revealBtn.textContent = '📖 revealed'; }, 1200);
+    });
+
+    responseNo.addEventListener('click', function() {
+      setFeedback('🌙 i’m here, always. let’s talk whenever you’re ready.', '#f0e1d3');
+      responseFeedback.style.background = '#e6d3c2';
+    });
+
+    // ----- reset if password screen shown again? not needed but we keep -----
+    // also allow re-lock? no, once unlocked stays.
+
+    // prefocus input
+    window.addEventListener('load', function() {
+      if (lockScreen.style.display !== 'none') {
+        passwordInput.focus();
+      }
+    });
+
+    // (optional) if user clicks cat, just a playful purr
+    document.querySelector('.cat-mascot')?.addEventListener('click', function() {
+      const svg = this.querySelector('svg');
+      if (svg) {
+        svg.style.transition = 'transform 0.15s';
+        svg.style.transform = 'scale(1.08)';
+        setTimeout(() => svg.style.transform = 'scale(1)', 200);
+      }
+    });
+
+  })();
+</script>
+</body>
+</html>
