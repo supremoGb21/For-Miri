@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f0c0b">
+    <title>Eternally · our documentary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            background: #0f0c0b;
+        }
+
+        body {
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            padding: 0.8rem;
+            background: radial-gradient(circle at 30% 10%, #1f1a17 0%, #0a0807 90%);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .eternal-card {
+            background: rgba(22, 18, 16, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(220, 190, 160, 0.15);
+            border-radius: 2rem;
+            box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 230, 200, 0.05) inset;
+            max-width: 960px;
+            width: 100%;
+            padding: 1.8rem 1.4rem 1.5rem;
+            transition: all 0.3s ease;
+            color: #efe7e0;
+        }
+
+        .callsign {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+            font-size: 0.7rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #bfa99b;
+            border-bottom: 1px dashed rgba(200, 170, 150, 0.2);
+            padding-bottom: 0.6rem;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .callsign span i {
+            color: #d4a373;
+            margin-right: 6px;
+            font-size: 0.7rem;
+        }
+
+        .callsign .adi-tag {
+            font-weight: 400;
+            background: rgba(200, 170, 140, 0.12);
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            border: 1px solid rgba(200, 170, 140, 0.2);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            text-align: center;
+            margin: 0.5rem 0 0.2rem;
+            color: #f3e8e0;
+            text-shadow: 0 2px 20px rgba(230, 180, 140, 0.2);
+            line-height: 1.1;
+        }
+
+        h1 i {
+            font-size: 1.4rem;
+            color: #d4a373;
+            opacity: 0.8;
+            margin: 0 6px;
+            vertical-align: middle;
+        }
+
+        .subhead {
+            text-align: center;
+            color: #b9a89c;
+            font-style: italic;
+            font-weight: 300;
+            margin-bottom: 1.2rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+
+        .password-panel {
+            background: rgba(12, 10, 9, 0.6);
+            border-radius: 2rem;
+            padding: 1.8rem 1.2rem 1.5rem;
+            margin: 1.2rem 0 0.5rem;
+            border: 1px solid rgba(180, 140, 120, 0.2);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .password-panel.hidden {
+            display: none;
+        }
+
+        .lock-icon {
+            text-align: center;
+            font-size: 2.4rem;
+            color: #c9aa93;
+            margin-bottom: 0.4rem;
+            opacity: 0.7;
+        }
+
+        .password-panel p {
+            text-align: center;
+            margin-bottom: 1.3rem;
+            color: #d6c6bb;
+            font-weight: 300;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: #1b1613;
+            border: 1px solid #3a2e28;
+            border-radius: 60px;
+            padding: 0.9rem 1.2rem;
+            font-size: 1.3rem;
+            text-align: center;
+            letter-spacing: 8px;
+            color: #efe3db;
+            font-family: 'Inter', monospace;
+            outline: none;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            font-weight: 300;
+        }
+
+        .input-group input:focus {
+            border-color: #b3927a;
+            background: #1f1a17;
+            box-shadow: 0 0 0 3px rgba(180, 140, 110, 0.2);
+        }
+
+        .input-group input::placeholder {
+            color: #6b5a4f;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .input-group button {
+            background: #d4a373;
+            border: none;
+            border-radius: 60px;
+            padding: 0.85rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #1a1310;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px -6px rgba(200, 150, 100, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+        }
+
+        .input-group button:hover {
+            background: #e2b58b;
+            transform: scale(1.02);
+            box-shadow: 0 12px 28px -8px rgba(200, 150, 100, 0.6);
+        }
+
+        .input-group button:active {
+            transform: scale(0.98);
+        }
+
+        .error-msg {
+            color: #e6a08b;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 0.9rem;
+            min-height: 1.1rem;
+            letter-spacing: 0.5px;
+            font-weight: 300;
+        }
+
+        /* Video section — now shows a lovely button instead */
+        .video-section {
+            display: none;
+            margin-top: 1.5rem;
+            text-align: center;
+            animation: fadeIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        .video-section.active {
+            display: block;
+        }
+
+        .watch-card {
+            background: rgba(12, 10, 9, 0.6);
+            border: 1px solid rgba(180, 140, 120, 0.25);
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .watch-card .heart-big {
+            font-size: 2.5rem;
+            color: #d4a373;
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .watch-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #f3e8e0;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .watch-card p {
+            color: #b9a89c;
+            font-weight: 300;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .watch-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #ff3d3d, #cc0000);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: all 0.25s ease;
+            box-shadow: 0 12px 30px -8px rgba(255, 60, 60, 0.5);
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .watch-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 18px 40px -10px rgba(255, 60, 60, 0.7);
+            background: linear-gradient(135deg, #ff5252, #e60000);
+        }
+
+        .watch-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .watch-btn i {
+            font-size: 1.2rem;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1.5rem;
+            color: #b9a89c;
+            font-size: 0.75rem;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .video-meta i {
+            color: #d4a373;
+            margin-right: 5px;
+            font-size: 0.7rem;
+        }
+
+        .video-meta span {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        #editVideoBtn {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+            display: inline-flex;
+            align-items: center;
+            background: rgba(200, 170, 140, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 40px;
+            border: 1px solid rgba(200, 170, 140, 0.15);
+            font-size: 0.7rem;
+        }
+
+        #editVideoBtn:hover {
+            opacity: 1;
+        }
+
+        .eternal-footer {
+            margin-top: 1.8rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            font-size: 0.7rem;
+            color: #7f6e63;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(150, 120, 100, 0.1);
+            padding-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .eternal-footer span i {
+            margin-right: 4px;
+            color: #b3927a;
+            font-size: 0.7rem;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 400px) {
+            .eternal-card {
+                padding: 1.4rem 1rem 1.2rem;
+                border-radius: 1.6rem;
+            }
+            h1 {
+                font-size: 2.1rem;
+            }
+            h1 i {
+                font-size: 1.1rem;
+            }
+            .callsign {
+                font-size: 0.6rem;
+                letter-spacing: 1.8px;
+            }
+            .callsign .adi-tag {
+                font-size: 0.55rem;
+                padding: 0.15rem 0.5rem;
+            }
+            .password-panel {
+                padding: 1.4rem 1rem 1.2rem;
+            }
+            .input-group input {
+                font-size: 1.1rem;
+                letter-spacing: 6px;
+                padding: 0.8rem 1rem;
+            }
+            .eternal-footer {
+                gap: 0.8rem;
+                font-size: 0.6rem;
+            }
+            .watch-card {
+                padding: 1.5rem 1.2rem;
+                border-radius: 1.6rem;
+            }
+            .watch-card h2 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (min-width: 700px) {
+            .eternal-card {
+                padding: 2.2rem 2rem;
+            }
+            h1 {
+                font-size: 3.2rem;
+            }
+            h1 i {
+                font-size: 1.8rem;
+            }
+            .password-panel {
+                padding: 2rem 1.8rem;
+            }
+            .input-group input {
+                font-size: 1.2rem;
+            }
+        }
+
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(0.8rem, env(safe-area-inset-left));
+                padding-right: max(0.8rem, env(safe-area-inset-right));
+                padding-bottom: max(0.8rem, env(safe-area-inset-bottom));
+                padding-top: max(0.8rem, env(safe-area-inset-top));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .input-group input {
+                font-size: 16px;
+                letter-spacing: 8px;
+                padding: 0.9rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="eternal-card" id="eternalCard">
+        <div class="callsign">
+            <span><i class="fas fa-satellite-dish"></i> ADI</span>
+            <span class="adi-tag">ETERNALLY</span>
+        </div>
+
+        <h1>
+            <i class="fas fa-heart"></i> Eternally <i class="fas fa-heart"></i>
+        </h1>
+        <div class="subhead">My love for you · forever in a frame</div>
+
+        <div class="password-panel" id="passwordPanel">
+            <div class="lock-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <p>enter our date to unlock</p>
+            <div class="input-group">
+                <input type="password" id="passwordInput" placeholder="••••••" inputmode="numeric" maxlength="10" autocomplete="off">
+                <button id="unlockBtn"><i class="fas fa-key"></i> Unlock</button>
+            </div>
+            <div class="error-msg" id="errorMsg"></div>
+        </div>
+
+        <div class="video-section" id="videoSection">
+            <div class="watch-card">
+                <div class="heart-big">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2>Ready na ba, baby?</h2>
+                <p>Our documentary is waiting for you on YouTube. Tap the button below to watch it.</p>
+                <a href="#" id="watchBtn" class="watch-btn" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-youtube"></i> Watch on YouTube
+                </a>
+            </div>
+            <div class="video-meta">
+                <span><i class="fas fa-film"></i> adi · baby</span>
+                <span><i class="fas fa-calendar-alt"></i> 08 · 08 · 26</span>
+                <span id="editVideoBtn"><i class="fas fa-pencil-alt"></i> change link</span>
+            </div>
+        </div>
+
+        <div class="eternal-footer">
+            <span><i class="fas fa-infinity"></i> always</span>
+            <span><i class="fas fa-heart"></i> 080826</span>
+            <span><i class="fas fa-star"></i> adi</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ============================================================
+            //  👇 PASTE YOUR YOUTUBE LINK HERE 👇
+            // ============================================================
+            const DEFAULT_VIDEO_URL = "https://youtu.be/a8QwTr2wNCY";
+            // ============================================================
+            
+            const PASSWORD = "080826";
+
+            // Convert any YouTube URL to a proper watch link
+            // (so it opens the YouTube app on mobile)
+            function getYouTubeWatchUrl(url) {
+                if (!url) return null;
+                const videoId = getYouTubeId(url);
+                if (!videoId) return null;
+                return `https://www.youtube.com/watch?v=${videoId}`;
+            }
+
+            function getYouTubeId(url) {
+                if (!url) return null;
+                const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+                const match = url.match(regExp);
+                if (match && match[2].length === 11) return match[2];
+                if (url.length === 11) return url;
+                return null;
+            }
+
+            function updateWatchButton(url) {
+                const watchUrl = getYouTubeWatchUrl(url);
+                if (!watchUrl) {
+                    alert("Hmm, that doesn't look like a YouTube link. Please try again.");
+                    return false;
+                }
+                document.getElementById('watchBtn').href = watchUrl;
+                try {
+                    localStorage.setItem('eternal_video_url', url);
+                } catch (e) {}
+                return true;
+            }
+
+            function loadSavedVideo() {
+                let savedUrl = null;
+                try {
+                    savedUrl = localStorage.getItem('eternal_video_url');
+                } catch (e) {}
+                const urlToUse = savedUrl || DEFAULT_VIDEO_URL;
+                updateWatchButton(urlToUse);
+            }
+
+            const passwordPanel = document.getElementById('passwordPanel');
+            const videoSection = document.getElementById('videoSection');
+            const passwordInput = document.getElementById('passwordInput');
+            const unlockBtn = document.getElementById('unlockBtn');
+            const errorMsg = document.getElementById('errorMsg');
+            const watchBtn = document.getElementById('watchBtn');
+
+            function unlock() {
+                const entered = passwordInput.value.trim();
+                if (entered === PASSWORD) {
+                    errorMsg.textContent = '';
+                    passwordPanel.classList.add('hidden');
+                    videoSection.classList.add('active');
+                    loadSavedVideo();
+
+                    // 🎉 Optional: auto-open YouTube after a short delay
+                    // Uncomment the lines below if you want it to auto-redirect:
+                    // setTimeout(() => {
+                    //     window.open(watchBtn.href, '_blank');
+                    // }, 800);
+                } else {
+                    errorMsg.textContent = '❌ that’s not our date. try again.';
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            }
+
+            // Change link button
+            document.getElementById('editVideoBtn').addEventListener('click', function(e) {
+                e.stopPropagation();
+                const newUrl = prompt('Paste the YouTube link of your documentary:');
+                if (newUrl && newUrl.trim() !== '') {
+                    updateWatchButton(newUrl.trim());
+                }
+            });
+
+            unlockBtn.addEventListener('click', unlock);
+            passwordInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    unlock();
+                }
+            });
+
+            window.addEventListener('load', function() {
+                setTimeout(() => passwordInput.focus(), 100);
+            });
+
+            document.querySelector('.lock-icon')?.addEventListener('click', function() {
+                errorMsg.textContent = '';
+                passwordInput.focus();
+            });
+
+            document.querySelector('h1')?.addEventListener('click', function() {
+                passwordInput.blur();
+            });
+        })();
+    </script>
+</body>
+</html>
