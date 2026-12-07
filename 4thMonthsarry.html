@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#b3001b">
+    <title>4th Month Anniversary · For My Adi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        :root {
+            --red-light: #ffe5e5;
+            --red-soft: #ffc9c9;
+            --red-mid: #e63946;
+            --red-deep: #b3001b;
+            --red-dark: #8a0015;
+            --cream: #fff5f5;
+            --red-glow: #ff6b6b;
+            --soft-shadow: 0 16px 32px -10px rgba(180, 20, 40, 0.3);
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #fff0f0 0%, #ffdada 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+            position: relative;
+            overflow-x: hidden;
+            overscroll-behavior-y: contain;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .bg-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-hearts span {
+            position: absolute;
+            display: block;
+            animation: floatHeart 18s infinite ease-in-out;
+            will-change: transform;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translate3d(0, 110vh, 0) rotate(0deg); opacity: 0.2; }
+            100% { transform: translate3d(0, -20vh, 0) rotate(360deg); opacity: 0.5; }
+        }
+
+        .anniversary-card {
+            position: relative;
+            z-index: 10;
+            max-width: 780px;
+            width: 100%;
+            background: rgba(255, 245, 245, 0.82);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border-radius: 36px;
+            padding: 2rem 1.5rem 2.2rem;
+            box-shadow: var(--soft-shadow), 0 0 0 1px rgba(255, 180, 180, 0.6) inset;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+            animation: cardAppear 1.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @keyframes cardAppear {
+            0% { opacity: 0; transform: scale(0.94) translateY(16px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .card-heart-icon {
+            font-size: clamp(2.4rem, 8vw, 3rem);
+            line-height: 1;
+            margin-bottom: 0.2rem;
+            display: inline-block;
+            filter: drop-shadow(0 8px 12px rgba(200, 30, 50, 0.35));
+            animation: heartbeat 1.8s infinite ease-in-out;
+            cursor: pointer;
+            touch-action: manipulation;
+            padding: 0.2rem;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.12); }
+            60% { transform: scale(1); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: clamp(2rem, 9vw, 3.4rem);
+            color: var(--red-deep);
+            letter-spacing: -0.02em;
+            margin-top: 0.2rem;
+            margin-bottom: 0.2rem;
+            text-shadow: 2px 4px 12px rgba(200, 30, 50, 0.15);
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: clamp(0.75rem, 3.2vw, 1rem);
+            font-weight: 700;
+            color: var(--red-dark);
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            background: rgba(255, 220, 220, 0.7);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 100px;
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffb3b3;
+        }
+
+        .counter-box {
+            background: rgba(255, 240, 240, 0.8);
+            border-radius: 60px;
+            padding: 0.7rem 0.8rem;
+            margin: 1rem 0 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem 0.8rem;
+            border: 1px solid #ffb3b3;
+            box-shadow: 0 4px 12px rgba(200, 60, 80, 0.12);
+        }
+
+        .counter-item {
+            display: flex;
+            flex-direction: column;
+            min-width: 56px;
+            flex: 0 0 auto;
+        }
+
+        .counter-value {
+            font-size: clamp(1.4rem, 6.5vw, 2rem);
+            font-weight: 700;
+            color: var(--red-mid);
+            line-height: 1.2;
+            font-family: 'Playfair Display', serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .counter-label {
+            font-size: clamp(0.55rem, 2.6vw, 0.7rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #a03645;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin: 1rem 0 0.8rem;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #f0a0a0, #f0a0a0, transparent);
+        }
+
+        .divider-icon {
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        /* ---------- LOVE LETTER ---------- */
+        .love-letter {
+            background: linear-gradient(135deg, #fffafa, #fff2f2);
+            border-radius: 24px;
+            padding: 1.4rem 1.1rem;
+            margin: 1.2rem 0 1rem;
+            text-align: left;
+            border: 1px solid #ffc9c9;
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8), 0 8px 20px -12px rgba(180, 30, 50, 0.25);
+            position: relative;
+        }
+
+        .love-letter::before {
+            content: '💌';
+            position: absolute;
+            top: -14px;
+            left: 20px;
+            font-size: 1.6rem;
+            background: #fff2f2;
+            padding: 0 8px;
+            border-radius: 40px;
+        }
+
+        .love-letter h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 6.5vw, 1.9rem);
+            color: var(--red-deep);
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .love-letter p {
+            font-size: clamp(0.88rem, 3.6vw, 1rem);
+            line-height: 1.7;
+            color: #6b1f28;
+            margin-bottom: 0.7rem;
+            font-weight: 500;
+        }
+
+        .love-letter p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .love-letter .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.3rem, 5.5vw, 1.6rem);
+            color: var(--red-mid);
+            text-align: right;
+            margin-top: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .love-letter .highlight {
+            background: rgba(255, 150, 150, 0.4);
+            padding: 0 3px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+
+        /* ---------- SOMEDAY / WEDDING FEATURE ---------- */
+        .someday-section {
+            background: linear-gradient(145deg, #fff0f0, #ffe0e0);
+            border-radius: 24px;
+            padding: 1.2rem 1rem;
+            margin: 1.2rem 0 0.5rem;
+            border: 1px solid #ffb8b8;
+            box-shadow: 0 10px 25px -12px rgba(200, 40, 60, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .someday-section::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, rgba(255, 150, 150, 0.5), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .someday-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.4rem, 6vw, 1.9rem);
+            color: var(--red-deep);
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+        }
+
+        .someday-sub {
+            font-size: clamp(0.65rem, 2.8vw, 0.85rem);
+            font-weight: 700;
+            color: #b04a58;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .wedding-scene {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: nowrap;
+            margin: 0.8rem 0 0.6rem;
+        }
+
+        .couple-figure {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+            padding: 0.3rem;
+            border-radius: 16px;
+        }
+
+        .couple-figure:active {
+            transform: scale(0.94);
+        }
+
+        .figure-emoji {
+            font-size: clamp(2.4rem, 11vw, 3.4rem);
+            filter: drop-shadow(0 8px 12px rgba(180, 40, 60, 0.3));
+            transition: transform 0.3s ease;
+            line-height: 1;
+            display: inline-block;
+        }
+
+        .figure-label {
+            font-size: clamp(0.6rem, 2.6vw, 0.75rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #a03645;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 0.15rem 0.7rem;
+            border-radius: 40px;
+            border: 1px solid #ffb3b3;
+        }
+
+        .heart-connector {
+            font-size: clamp(1.6rem, 7vw, 2rem);
+            animation: heartConnect 1.8s infinite ease-in-out;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            touch-action: manipulation;
+            padding: 0.3rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .heart-connector:active {
+            transform: scale(1.2);
+        }
+
+        @keyframes heartConnect {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.25); opacity: 1; }
+        }
+
+        .someday-message {
+            font-size: clamp(0.85rem, 3.8vw, 1.05rem);
+            font-weight: 600;
+            color: #8a2a38;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            margin-top: 0.5rem;
+            min-height: 2.4rem;
+            transition: all 0.4s ease;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.4);
+            display: inline-block;
+            line-height: 1.4;
+        }
+
+        .someday-message.pop {
+            animation: messagePop 0.5s ease;
+        }
+
+        @keyframes messagePop {
+            0% { transform: scale(0.9); opacity: 0.5; }
+            60% { transform: scale(1.06); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .figure-emoji.clicked {
+            animation: figureBounce 0.5s ease;
+        }
+
+        @keyframes figureBounce {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.3) rotate(5deg); }
+            60% { transform: scale(1.1) rotate(-3deg); }
+            100% { transform: scale(1); }
+        }
+
+        /* ---------- LOVE BUTTON ---------- */
+        .love-button {
+            background: linear-gradient(135deg, var(--red-mid), var(--red-deep));
+            border: none;
+            padding: 0.95rem 2rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 4vw, 1rem);
+            font-family: 'Quicksand', sans-serif;
+            letter-spacing: 0.6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 18px -6px rgba(200, 30, 50, 0.5);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin: 1.1rem 0 0.2rem;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .love-button:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 10px -4px rgba(180, 20, 40, 0.5);
+        }
+
+        .love-button span {
+            font-size: 1.2rem;
+        }
+
+        .footer-note {
+            margin-top: 1.3rem;
+            font-size: clamp(0.65rem, 2.8vw, 0.78rem);
+            color: #c06b78;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        /* ---------- iOS / SMALL PHONE OPTIMIZATIONS ---------- */
+        @media (max-width: 430px) {
+            body {
+                align-items: flex-start;
+                padding-top: max(12px, env(safe-area-inset-top));
+            }
+            .anniversary-card {
+                padding: 1.6rem 1.1rem 1.8rem;
+                border-radius: 28px;
+            }
+            .counter-box {
+                gap: 0.3rem 0.6rem;
+                padding: 0.6rem 0.6rem;
+                border-radius: 40px;
+            }
+            .counter-item {
+                min-width: 50px;
+            }
+            .counter-value {
+                font-size: 1.4rem;
+            }
+            .wedding-scene {
+                gap: 0.5rem;
+            }
+            .figure-emoji {
+                font-size: 2.6rem;
+            }
+            .heart-connector {
+                font-size: 1.6rem;
+            }
+            .love-letter {
+                padding: 1.3rem 0.9rem;
+            }
+            .someday-section {
+                padding: 1rem 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .counter-item {
+                min-width: 44px;
+            }
+            .counter-value {
+                font-size: 1.25rem;
+            }
+            .figure-emoji {
+                font-size: 2.2rem;
+            }
+            .heart-connector {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                align-items: flex-start;
+            }
+            .anniversary-card {
+                padding: 1.2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <main class="anniversary-card">
+        <div class="card-heart-icon" id="heartIcon">❤️</div>
+        <h1>4 Months</h1>
+        <div class="subtitle">with my favorite person</div>
+
+        <div class="counter-box" id="counterBox">
+            <div class="counter-item">
+                <span class="counter-value" id="daysCount">121</span>
+                <span class="counter-label">days</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-value" id="hoursCount">0</span>
+                <span class="counter-label">hours</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-value" id="minutesCount">0</span>
+                <span class="counter-label">mins</span>
+            </div>
+        </div>
+
+        <div class="divider">
+            <span class="divider-line"></span>
+            <span class="divider-icon">❤️</span>
+            <span class="divider-line"></span>
+        </div>
+
+        <!-- LOVE LETTER -->
+        <div class="love-letter">
+            <h3>My Dearest Adi,</h3>
+            <p>
+                Four months ago, my world became infinitely brighter, and I still wake up every day 
+                <span class="highlight">grateful</span> that you chose me. Honestly, I don't know what 
+                I did to deserve someone as kind, patient, and beautiful as you — but I promise to 
+                spend every day earning the love you so freely give.
+            </p>
+            <p>
+                I'm grateful for your laughter that fills the silence, for your hand that fits 
+                perfectly in mine, and for the way you make even the most ordinary moments feel 
+                like magic. I'm grateful for your patience when I'm difficult, your warmth when 
+                I'm cold, and your love when I need it most.
+            </p>
+            <p>
+                Thank you for being my safe place, my best friend, and my greatest adventure. 
+                Here's to four months down and a lifetime of months to come. I love you more 
+                than words can say.
+            </p>
+            <div class="signature">Forever yours, darling. ❤️</div>
+        </div>
+
+        <!-- SOMEDAY / WEDDING FEATURE -->
+        <div class="someday-section">
+            <div class="someday-title">✨ Someday ✨</div>
+            <div class="someday-sub">a little dream of mine</div>
+
+            <div class="wedding-scene">
+                <div class="couple-figure" id="groomFigure">
+                    <span class="figure-emoji" id="groomEmoji">🤵</span>
+                    <span class="figure-label">Groom</span>
+                </div>
+                <div class="heart-connector" id="heartConnector">❤️</div>
+                <div class="couple-figure" id="brideFigure">
+                    <span class="figure-emoji" id="brideEmoji">👰</span>
+                    <span class="figure-label">Bride</span>
+                </div>
+            </div>
+
+            <div class="someday-message" id="somedayMessage">
+                Us soon, This'll be us. 💍
+            </div>
+        </div>
+
+        <!-- INTERACTIVE LOVE BUTTON -->
+        <button class="love-button" id="loveButton" type="button">
+            <span>❤️</span> Send a kiss <span>❤️</span>
+        </button>
+
+        <div class="footer-note">
+            <span>✦</span> 4th month anniversary <span>✦</span>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            // ---------- 1. FLOATING HEARTS BACKGROUND ----------
+            const heartsContainer = document.getElementById('bgHearts');
+            const heartSymbols = ['❤️', '🌹', '💋', '💖', '💗', '💓', '💕', '🌹'];
+            const isMobile = window.matchMedia('(max-width: 600px)').matches;
+            const HEART_COUNT = isMobile ? 14 : 24;
+
+            for (let i = 0; i < HEART_COUNT; i++) {
+                const span = document.createElement('span');
+                span.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                const size = Math.random() * 1.8 + 1;
+                span.style.fontSize = size + 'rem';
+                span.style.left = Math.random() * 100 + '%';
+                span.style.animationDelay = (Math.random() * 18) + 's';
+                span.style.animationDuration = (Math.random() * 12 + 16) + 's';
+                span.style.opacity = Math.random() * 0.3 + 0.15;
+                heartsContainer.appendChild(span);
+            }
+
+            // ---------- 2. LIVE COUNTER ----------
+            function getStartDate() {
+                const now = new Date();
+                return new Date(now.getFullYear(), now.getMonth() - 4, now.getDate(), 18, 0, 0);
+            }
+
+            const startDate = getStartDate();
+            const daysEl = document.getElementById('daysCount');
+            const hoursEl = document.getElementById('hoursCount');
+            const minutesEl = document.getElementById('minutesCount');
+
+            function updateCounter() {
+                const now = new Date();
+                let diffMs = now - startDate;
+                if (diffMs < 0) diffMs = 0;
+
+                const totalMinutes = Math.floor(diffMs / 60000);
+                const totalHours = Math.floor(totalMinutes / 60);
+                const totalDays = Math.floor(totalHours / 24);
+
+                daysEl.textContent = totalDays;
+                hoursEl.textContent = totalHours % 24;
+                minutesEl.textContent = totalMinutes % 60;
+            }
+
+            updateCounter();
+            let counterInterval = setInterval(updateCounter, 10000);
+
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    if (counterInterval) {
+                        clearInterval(counterInterval);
+                        counterInterval = null;
+                    }
+                } else {
+                    updateCounter();
+                    if (!counterInterval) {
+                        counterInterval = setInterval(updateCounter, 10000);
+                    }
+                }
+            });
+
+            // ---------- 3. SOMEDAY / WEDDING FEATURE ----------
+            const groomFigure = document.getElementById('groomFigure');
+            const brideFigure = document.getElementById('brideFigure');
+            const groomEmoji = document.getElementById('groomEmoji');
+            const brideEmoji = document.getElementById('brideEmoji');
+            const somedayMessage = document.getElementById('somedayMessage');
+            const heartConnector = document.getElementById('heartConnector');
+
+            const groomMessages = [
+                "I promise to be your groom someday 🤵💍",
+                "You'll be the most beautiful bride, I just know it 👰",
+                "Someday, I'll be the one waiting at the altar 💒",
+                "I practice my vows in my head already 🥺",
+                "You + me = forever, one day ❤️",
+                "I already know what our first dance song will be 🎶",
+                "Groom mode: activated. Heart: yours forever ❤️"
+            ];
+
+            const brideMessages = [
+                "I'd say yes a thousand times over 👰💍",
+                "I can't wait to be your bride someday 🤵",
+                "Someday, I'll walk toward you and never look back 💒",
+                "You'll be the prettiest bride in every universe 🌹",
+                "I already have our wedding colors picked out 💐",
+                "Bride mode: dreamy. Heart: completely yours ❤️",
+                "Just say when — I'll be there in white 👰✨"
+            ];
+
+            const bothMessages = [
+                "🤵❤️👰 Us soon, this'll be us.",
+                "A groom, a bride, and a love story that never ends.",
+                "This is my favorite daydream — you and me, forever.",
+                "Us soon, this won't be a dream. It'll be our life. 💍",
+                "Groom + Bride = us soon. I'm counting the days. ❤️",
+                "I look at this and smile — because it's gonna happen. ✨",
+                "Until then, I'll keep falling for you more each day. ❤️"
+            ];
+
+            let groomIndex = 0;
+            let brideIndex = 0;
+            let bothIndex = 0;
+
+            function showMessage(text) {
+                somedayMessage.textContent = text;
+                somedayMessage.classList.remove('pop');
+                void somedayMessage.offsetWidth;
+                somedayMessage.classList.add('pop');
+            }
+
+            function bounceFigure(emojiEl) {
+                emojiEl.classList.remove('clicked');
+                void emojiEl.offsetWidth;
+                emojiEl.classList.add('clicked');
+            }
+
+            function bindTap(el, handler) {
+                let touched = false;
+                el.addEventListener('touchstart', function(e) {
+                    touched = true;
+                    handler(e);
+                }, { passive: true });
+                el.addEventListener('click', function(e) {
+                    if (touched) {
+                        touched = false;
+                        return;
+                    }
+                    handler(e);
+                });
+            }
+
+            bindTap(groomFigure, function() {
+                bounceFigure(groomEmoji);
+                showMessage(groomMessages[groomIndex % groomMessages.length]);
+                groomIndex++;
+            });
+
+            bindTap(brideFigure, function() {
+                bounceFigure(brideEmoji);
+                showMessage(brideMessages[brideIndex % brideMessages.length]);
+                brideIndex++;
+            });
+
+            bindTap(heartConnector, function() {
+                showMessage(bothMessages[bothIndex % bothMessages.length]);
+                bothIndex++;
+            });
+
+            // ---------- 4. LOVE BUTTON BURST ----------
+            const loveBtn = document.getElementById('loveButton');
+            let burstActive = false;
+
+            function createBurst() {
+                if (burstActive) return;
+                burstActive = true;
+
+                const rect = loveBtn.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                const count = window.matchMedia('(max-width: 600px)').matches ? 6 : 8;
+
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('div');
+                    heart.textContent = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = centerX + 'px';
+                    heart.style.top = centerY + 'px';
+                    heart.style.fontSize = (Math.random() * 18 + 16) + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    heart.style.transition = 'transform 0.9s ease-out, opacity 0.9s ease-out';
+                    heart.style.opacity = '0.95';
+                    heart.style.willChange = 'transform, opacity';
+                    document.body.appendChild(heart);
+
+                    const angle = Math.random() * 2 * Math.PI;
+                    const distance = Math.random() * 80 + 50;
+                    const dx = Math.cos(angle) * distance;
+                    const dy = Math.sin(angle) * distance - 30;
+
+                    requestAnimationFrame(function() {
+                        heart.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(0.4) rotate(' + (Math.random() * 60 - 30) + 'deg)';
+                        heart.style.opacity = '0';
+                    });
+
+                    setTimeout(function() {
+                        if (heart.parentNode) heart.remove();
+                    }, 1000);
+                }
+
+                const originalHTML = loveBtn.innerHTML;
+                loveBtn.innerHTML = '<span>❤️</span> kiss sent! <span>❤️</span>';
+                setTimeout(function() {
+                    loveBtn.innerHTML = originalHTML;
+                    burstActive = false;
+                }, 1200);
+            }
+
+            bindTap(loveBtn, function(e) {
+                e.preventDefault();
+                createBurst();
+            });
+
+            // ---------- 5. HEART ICON SECRET BURST ----------
+            const heartIcon = document.getElementById('heartIcon');
+            let iconBurstActive = false;
+            bindTap(heartIcon, function() {
+                if (iconBurstActive) return;
+                iconBurstActive = true;
+
+                const rect = heartIcon.getBoundingClientRect();
+                for (let i = 0; i < 6; i++) {
+                    const spark = document.createElement('div');
+                    spark.textContent = '✨';
+                    spark.style.position = 'fixed';
+                    spark.style.left = (rect.left + rect.width / 2) + 'px';
+                    spark.style.top = (rect.top + rect.height / 2) + 'px';
+                    spark.style.fontSize = '1.3rem';
+                    spark.style.pointerEvents = 'none';
+                    spark.style.zIndex = '9999';
+                    spark.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out';
+                    spark.style.willChange = 'transform, opacity';
+                    document.body.appendChild(spark);
+
+                    const angle = Math.random() * 2 * Math.PI;
+                    const distance = Math.random() * 60 + 30;
+                    const dx = Math.cos(angle) * distance;
+                    const dy = Math.sin(angle) * distance;
+
+                    requestAnimationFrame(function() {
+                        spark.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(0.3)';
+                        spark.style.opacity = '0';
+                    });
+
+                    setTimeout(function() {
+                        if (spark.parentNode) spark.remove();
+                    }, 900);
+                }
+
+                setTimeout(function() {
+                    iconBurstActive = false;
+                }, 900);
+            });
+        })();
+    </script>
+</body>
+</html>
